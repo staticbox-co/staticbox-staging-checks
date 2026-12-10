@@ -1,0 +1,14 @@
+{
+  "name": "staticbox-staging",
+  "owner": {
+    "name": "StaticBox"
+  },
+  "plugins": [
+    {
+      "name": "staticbox-staging-checks",
+      "description": "Run a Chrome smoke check of a staging deployment and get its screenshot.",
+      "version": "1.0.0",
+      "source": "./"
+    }
+  ]
+}
