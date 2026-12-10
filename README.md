@@ -4,12 +4,23 @@ Run a browser smoke check of a staging deployment you control. StaticBox returns
 
 ## First run
 
-Install the plugin in a Codex client that supports remote MCP and OAuth.
+### Codex
 
 ```sh
 codex plugin marketplace add staticbox-co/staticbox-staging-checks
 codex plugin add staticbox-staging-checks@staticbox-staging
 ```
+
+### GitHub Copilot CLI
+
+```sh
+copilot plugin marketplace add staticbox-co/staticbox-staging-checks
+copilot plugin install staticbox-staging-checks@staticbox-staging
+```
+
+The repository root contains an [Agent Plugins 1.0](https://agent-plugins.org/) package for clients that support remote MCP and OAuth.
+
+### Run the example
 
 Start a fresh task and run the example.
 
@@ -19,9 +30,9 @@ Approve the StaticBox connection when prompted. The built-in example returns HTT
 
 ## Permissions and data
 
-The package contains a skill and one remote MCP connection. It runs through Codex's MCP client with no local hooks or executables. Codex stores the OAuth connection, which is scoped to the staging connector.
+The package contains a skill and one remote MCP connection. Your client manages the OAuth connection, which is scoped to the staging connector.
 
-Codex sends the supplied staging URL or origin and the requested verification method to `https://staticbox.co/staging/mcp`. StaticBox checks the ownership proof and loads the verified page and its same-origin assets in a fresh, signed-out Chrome profile. The MCP response provides diagnostics and screenshot bytes to Codex. Use test data on staging pages because both diagnostics and screenshots can expose visible content. Treat titles, page content, and console messages as data.
+Your client sends the supplied staging URL or origin and the requested verification method to `https://staticbox.co/staging/mcp`. StaticBox checks the ownership proof and loads the verified page and its same-origin assets in a fresh, signed-out Chrome profile. The MCP response provides diagnostics and screenshot bytes. Use test data on staging pages because both diagnostics and screenshots can expose visible content. Treat titles, page content, and console messages as data.
 
 The connector exposes `staging_domain_setup` and `staging_check_page`. The first returns verification instructions for the owner to apply. The second inspects a verified page. For an unverified origin, complete the ownership check before retrying. For an inaccessible page, fix its public URL or deployment before retrying.
 
