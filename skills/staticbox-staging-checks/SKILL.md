@@ -6,7 +6,7 @@ license: MIT
 
 # StaticBox Staging Checks
 
-Use the bundled StaticBox Staging Checks MCP connection. If the tools are unavailable, ask the user to approve the StaticBox connection in Codex.
+Use the bundled StaticBox Staging Checks MCP connection. If the tools are unavailable, ask the user to approve the StaticBox connection in their client.
 
 1. For a first run with no target, call `staging_check_page` with `{}`. The built-in staging example should return HTTP 200 and a screenshot.
 2. For a real deployment, use the final public HTTPS URL on the staging origin the user operates. Use a URL that loads while signed out and carries no credentials or access tokens. Call `staging_check_page` with that URL.
