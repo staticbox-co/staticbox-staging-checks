@@ -16,6 +16,10 @@ The browser runs for five minutes. Add your email in it to keep it free for seve
 
 ## First run
 
+**Just want to see your preview? [Open it in a live Chrome now](https://staticbox.co/staging?ref=staging_plugin_github#preview-url).** Type its address, press **Check my preview**, then **Open it in this browser now**. No install, email or card.
+
+To have your coding agent check it and report what is broken, install the plugin.
+
 ### Codex
 
 ```sh
@@ -65,4 +69,4 @@ Your client sends the supplied staging URL or origin and the requested verificat
 
 The connector exposes `staging_domain_setup` and `staging_check_page`. The first returns verification instructions for the owner to apply. The second inspects a verified page. For an unverified origin, complete the ownership check before retrying. For an inaccessible page, fix its public URL or deployment before retrying.
 
-[Setup and support](https://staticbox.co/staging?ref=staging_plugin_github)
+Need help? Email [hello@staticbox.co](mailto:hello@staticbox.co).
