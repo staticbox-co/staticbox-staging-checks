@@ -1,6 +1,6 @@
 {
   "name": "staticbox-staging-checks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run a Chrome smoke check of a verified staging page and capture diagnostics and a screenshot.",
   "author": {
     "name": "StaticBox",

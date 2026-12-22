@@ -27,7 +27,10 @@ claude mcp login staticbox-staging
 ```sh
 codex plugin marketplace add staticbox-co/staticbox-staging-checks
 codex plugin add staticbox-staging-checks@staticbox-staging
+codex mcp login staticbox-staging
 ```
+
+The last command opens your browser. Press **Start a trial and connect**, or sign in if you already have a StaticBox account. Then start a new Codex session.
 
 ### GitHub Copilot CLI
 
@@ -40,6 +43,20 @@ copilot plugin install staticbox-staging-checks@staticbox-staging
 
 Start a new session and ask:
 
-> Run the StaticBox staging example. Summarize the HTTP status and browser errors, and attach its screenshot.
+> Run the StaticBox staging example. Summarize the HTTP status and browser errors, and save its screenshot in this folder.
 
-The example returns HTTP 200 and a screenshot. To check your own deployment, give the agent its public HTTPS address. The report needs proof that you control the site: a DNS TXT record or a text file, which the skill gives you.
+The example returns HTTP 200 and a screenshot.
+
+## Check your own preview
+
+Give your agent the preview's public HTTPS address, for example:
+
+> Check my preview at https://YOUR-PREVIEW-ADDRESS and tell me what is broken.
+
+The first check asks for proof that you control the site. Your agent gives you the exact text to publish.
+
+1. Pick an address that stays the same between deploys, such as your branch address. The proof belongs to one address, so an address that changes on every deploy needs new proof each time.
+2. On a `vercel.app`, `netlify.app` or `pages.dev` address, use the text file. On your own domain, you can use the file or a DNS TXT record. In many frameworks, a file saved as `public/static/staticbox-staging-verification.txt` is served at the right path.
+3. Deploy, then open the file's address in your browser. When it shows the proof text, tell your agent "The file is live. Retry."
+
+The page has to load while signed out. New Vercel projects ask visitors to log in to see previews, and other hosts can too. Turn that off for this preview, or use a public staging address.
