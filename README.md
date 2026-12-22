@@ -2,6 +2,18 @@
 
 Run a browser smoke check of a staging deployment you control. StaticBox returns HTTP status, failed assets, broken images, console errors, horizontal overflow, and a screenshot.
 
+## See your preview first
+
+Open your preview deployment in a live Chrome before you install anything. This takes no ownership proof, email or card.
+
+1. Go to the [StaticBox staging page](https://staticbox.co/staging?ref=github_staging_preview) and enter your preview's public HTTPS address.
+2. Press **Check my preview**. Your browser starts and asks for proof that the site is yours.
+3. Press **Open it in this browser now**. Your preview opens, and you can click through it.
+
+This shows you the page. The automated report, with failed assets, console errors, overflow and a screenshot, needs a DNS TXT record or a text file on your site.
+
+The browser runs for five minutes. Add your email in it to keep it free for seven days. After that, it's $5 per month.
+
 ## First run
 
 ### Codex
