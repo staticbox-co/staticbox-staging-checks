@@ -61,6 +61,10 @@ The first check asks for proof that you control the site. Your agent gives you t
 
 The page has to load while signed out. New Vercel projects ask visitors to log in to see previews, and other hosts can too. Turn that off for this preview, or use a public staging address.
 
+### Check it again every morning
+
+Your agent checks a page when you ask. To repeat the check on a timer without opening your editor, copy the [morning check for GitHub Actions](https://github.com/staticbox-co/staging-check-action#check-again-every-morning). It looks for console errors, failed requests and broken images, and needs no DNS record or file on your site.
+
 ## Permissions and data
 
 The package contains a skill and one remote MCP connection. Your client manages the OAuth connection, which is scoped to the staging connector.
