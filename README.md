@@ -39,9 +39,9 @@ The repository root contains an [Agent Plugins 1.0](https://agent-plugins.org/) 
 
 Start a new session and run the example.
 
-> Run the StaticBox staging example. Summarize the HTTP status and browser errors, and save its screenshot in this folder.
+> Run the StaticBox staging example and tell me the HTTP status and any browser errors.
 
-The built-in example returns HTTP 200 and a screenshot. If your client asks you to approve the StaticBox connection, approve it.
+The built-in example returns HTTP 200 and no browser errors. To keep the screenshot, ask your agent to save it as a JPEG file. If your client asks you to approve the StaticBox connection, approve it.
 
 ### Check your own preview
 
