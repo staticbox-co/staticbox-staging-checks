@@ -43,9 +43,9 @@ copilot plugin install staticbox-staging-checks@staticbox-staging
 
 Start a new session and ask:
 
-> Run the StaticBox staging example. Summarize the HTTP status and browser errors, and save its screenshot in this folder.
+> Run the StaticBox staging example and tell me the HTTP status and any browser errors.
 
-The example returns HTTP 200 and a screenshot.
+The example returns HTTP 200 and no browser errors. To keep the screenshot, ask your agent to save it as a JPEG file.
 
 ## Check your own preview
 
