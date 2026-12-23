@@ -10,9 +10,21 @@ Open your preview deployment in a live Chrome before you install anything. This 
 2. Press **Check my preview**. Your browser starts and asks for proof that the site is yours.
 3. Press **Open it in this browser now**. Your preview opens, and you can click through it.
 
-This shows you the page. The automated report, with failed assets, console errors, overflow and a screenshot, needs a DNS TXT record or a text file on your site.
+This shows you the page. For the automated report, with failed assets, console errors, overflow and a screenshot, [add a small text file to your site](#get-the-automated-report).
 
 The browser runs for five minutes. Add your email in it to keep it free for seven days. After that, it's $5 per month.
+
+### Get the automated report
+
+The text file proves that the site is yours. It works on your own domain and on `vercel.app`, `netlify.app` and `pages.dev` addresses.
+
+1. If your deploy takes more than a few minutes, close the window with **×** and add your email at the top first. The text in the file belongs to this browser. A new browser gives you a new text.
+2. In the **Check your staging page** window, copy the **Value**. It starts with `staticbox-staging=`. To get back to this window, press **Connect agent** (on a phone, press **☰** first), then **Staging pipeline** and **Check a staging page**. Enter your address and press **Run check**.
+3. Save the value, and nothing else, as `static/staticbox-staging-verification.txt` in the folder your site serves files from. In Next.js, Vite and Astro that is `public/static/staticbox-staging-verification.txt`.
+4. Deploy, then open `https://YOUR-PREVIEW-ADDRESS/static/staticbox-staging-verification.txt` in a private window. It must show the value without a login.
+5. Open **Verify with a file** and press **Verify file and run check**. The report and a screenshot appear in the same window. If it still asks for the file, wait a minute and press it again.
+
+On your own domain you can add the DNS TXT record instead. Copy the name and the value, save the record at your DNS provider, wait a minute, then press **Run check**. Some providers add your domain to the name for you. There, enter only the part before your domain.
 
 ## First run
 
