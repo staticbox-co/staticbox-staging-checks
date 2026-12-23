@@ -23,8 +23,39 @@ The text file proves that the site is yours. It works on your own domain and on 
 3. Save the value, and nothing else, as `static/staticbox-staging-verification.txt` in the folder your site serves files from. In Next.js, Vite and Astro that is `public/static/staticbox-staging-verification.txt`.
 4. Deploy, then open `https://YOUR-PREVIEW-ADDRESS/static/staticbox-staging-verification.txt` in a private window. It must show the value without a login.
 5. Open **Verify with a file** and press **Verify file and run check**. The report and a screenshot appear in the same window. If it still asks for the file, wait a minute and press it again.
+6. Something is broken? Follow [one missing picture from report to fix](#fix-a-missing-picture-and-check-again).
 
 On your own domain you can add the DNS TXT record instead. Copy the name and the value, save the record at your DNS provider, wait a minute, then press **Run check**. Some providers add your domain to the name for you. There, enter only the part before your domain.
+
+### Fix a missing picture and check again
+
+Here is one page from its first report to a clean one.
+
+**1. Read the report.** One picture on this page is missing:
+
+<img src="assets/first-report-missing-image.png" width="658" alt="Report with 1 failed asset, 1 console error and 1 broken image. The screenshot shows an empty box where the canvas backpack should be.">
+
+**1 broken images** counts the pictures that didn't show. **1 failed assets** means your site has no file at an address the page asks for. The empty box in the screenshot shows you which picture it is. The screenshot covers only the top of the page.
+
+**2. Get the file name.** Your coding agent receives the full report, with the address of each failed file. [Connect it](#first-run) and press **Connect my StaticBox account** in the same browser you used for the check. Your proof file then works for the agent too. Ask:
+
+> Check my preview at https://YOUR-PREVIEW-ADDRESS with StaticBox. The verification file is already on the site. List every failed file with its path, and count the broken images.
+
+For this page the answer is `/images/Canvas-Backpack.png`, HTTP 404.
+
+**3. Fix it.** Compare that path with the file in your project, letter by letter. Here the file is called `canvas-backpack.png`, with small letters. That works on most Mac and Windows computers and breaks on the web host. Correct the name in the page and deploy.
+
+**4. Check again.** Press **Run check** in the same window. If the old result comes back, your host is still switching to the new version. Wait ten seconds and press it again. You're done when it says **0 broken images** and the picture is there:
+
+<img src="assets/first-report-fixed.png" width="658" alt="Second report with 0 failed assets, 0 console errors and 0 broken images. The backpack picture is there.">
+
+If you closed or reloaded the window, open it again as in step 2 of [Get the automated report](#get-the-automated-report), then press **Verify file and run check**.
+
+**If the numbers don't match:**
+
+- **1 broken images, 0 failed assets:** your site answers a wrong address with a normal page, as many single-page apps do. Open the picture's address in a new tab. If you see a page there, the path is wrong.
+- **A picture from another domain** counts as broken, because the check loads only files from your own address. Open the page yourself to see whether it shows.
+- **0 broken images, but one is missing far down the page:** pictures with `loading="lazy"` load only when you scroll to them, so the check doesn't count them.
 
 ## First run
 
